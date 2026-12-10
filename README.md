@@ -1,6 +1,6 @@
 # Catálogo Barcelona
 
-Primera versión (v1) del catálogo móvil de oportunidades de alquiler en Barcelona.
+Web de catálogo móvil de opciones de alquiler en Barcelona.
 
 **Site:** https://ralcaraz6.github.io/catalog-barcelona/
 
@@ -8,29 +8,32 @@ Primera versión (v1) del catálogo móvil de oportunidades de alquiler en Barce
 
 Una web estática (un solo `index.html`, sin dependencias ni build) pensada para móvil:
 
-- Filtros por zona, tipo (habitación / piso / coliving) y precio máximo.
-- Una tarjeta por oportunidad con galería de fotos amplia (deslizable), rango de precios y chips de características.
-- Botón "Me interesa" por tarjeta que abre WhatsApp con un mensaje ya redactado.
+- Filtros por zona y tipo.
+- Una tarjeta por opción con galería deslizable (hueco para muchas fotos), datos públicos
+  del operador y enlace a su web oficial.
+- Botón "Me interesa" por tarjeta: selección local en el navegador. La barra inferior
+  copia la selección al portapapeles para que el visitante la envíe por WhatsApp.
+  No envía nada a ningún servidor.
 - Mensaje permanente: sin comisiones ocultas.
 
-## Estado: demo
+## Estado
 
-El catálogo real está **vacío a propósito**. Las tarjetas visibles son datos de ejemplo,
-marcadas como "Vista previa del diseño". Ninguna es una oferta real.
+Las opciones publicadas son operadores reales con datos públicos verificables (con la URL
+de origen en cada ficha), marcadas "A confirmar": no son inventario confirmado ni ofertas.
+Disponibilidad y precio se confirman con el operador cuando alguien muestra interés.
 
-Para publicar una oportunidad real hace falta:
+Pendiente para publicar más:
 
-1. Confirmación del operador de que la oferta está disponible.
-2. Precios/rangos confirmados por escrito.
-3. Fotos con permiso de publicación.
-4. Número de WhatsApp de contacto aprobado para aparecer en la web.
+1. Fotos de cada opción: requieren permiso del operador.
+2. Precios reales verificados (La Fabrica &Co publica "desde 1.724 €/mes" en su web).
+3. Número de WhatsApp de contacto, si se quiere botón directo (aprobación del propietario).
 
-## Cómo añadir inventario
+## Cómo añadir opciones
 
-Editar el array `OPORTUNIDADES` en `index.html` (ahora vacío) con el mismo formato
-que el array `DEMO`, y poner el número en `CONTACT_WHATSAPP` (formato internacional
-sin "+"). Quitar la sección `catalogo-demo` cuando haya inventario real.
+Editar el array `OPCIONES` en `index.html` con el mismo formato. Cada opción necesita
+datos públicos verificables; marcar con el badge "A confirmar" hasta tener inventario
+confirmado por escrito.
 
 ## Despliegue
 
-GitHub Pages, rama `main`, carpeta raíz. Cada push a `main` republica la web.
+GitHub Pages, rama `main`, carpeta raíz. Cada commit a `main` republica la web.
