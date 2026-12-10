@@ -7,22 +7,28 @@
 <meta name="description" content="Opciones de pisos y colivings en Barcelona. Marca las que te interesen. Comunicación simple, sin comisiones ocultas.">
 <style>
   :root{
-    --bg:#fafafa; --card:#ffffff; --ink:#1a1a1a; --muted:#6b7280;
-    --line:#e5e7eb; --accent:#111827; --chip:#f3f4f6;
+    --bg:#f7f6f3; --card:#ffffff; --ink:#17181a; --muted:#6b7280;
+    --line:#e8e6e1; --accent:#111827; --chip:#f1efe9;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-       background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+       background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 
-  header{padding:28px 0 18px;border-bottom:1px solid var(--line);background:var(--card)}
-  header .wrap{display:flex;flex-direction:column;gap:6px}
-  h1{font-size:22px;font-weight:700;letter-spacing:-0.3px}
-  .tagline{font-size:14px;color:var(--muted)}
-  .howto{font-size:13px;color:var(--muted);background:var(--chip);border-radius:12px;padding:10px 12px;margin-top:6px}
+  /* Hero con foto */
+  .hero{position:relative;min-height:300px;display:flex;align-items:flex-end;
+        background:#2b2f36 url('https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=1200&q=70') center/cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.15) 0%,rgba(10,12,16,.72) 100%)}
+  .hero .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:20px;color:#fff;width:100%}
+  .hero h1{font-size:26px;font-weight:800;letter-spacing:-0.4px}
+  .hero .tagline{font-size:14px;color:rgba(255,255,255,.88);margin-top:4px}
+  .hero .credit{position:absolute;right:12px;bottom:8px;z-index:1;font-size:10px;color:rgba(255,255,255,.65)}
 
-  .filters{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+  .howto{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);
+         border-radius:14px;padding:12px 14px;margin:16px 0 4px;line-height:1.5}
+
+  .filters{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
   .filters .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
   .filters .row::-webkit-scrollbar{display:none}
   .filters select{flex:0 0 auto;font-size:13px;padding:8px 12px;border:1px solid var(--line);
@@ -30,41 +36,42 @@
   .filters select:focus{outline:2px solid var(--accent)}
 
   .section-title{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
-                 color:var(--muted);padding:20px 0 4px}
+                 color:var(--muted);padding:18px 0 4px}
   .section-note{font-size:12px;color:var(--muted);padding-bottom:8px}
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:14px 0}
-  .card.selected{border:2px solid var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+        margin:16px 0;box-shadow:0 1px 3px rgba(20,20,30,.05)}
+  .card.selected{border:2px solid var(--accent);box-shadow:0 4px 14px rgba(20,20,30,.10)}
   .gallery{position:relative}
   .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .slides::-webkit-scrollbar{display:none}
-  .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;display:flex;
-         align-items:center;justify-content:center;color:rgba(255,255,255,.9);font-size:13px;font-weight:600}
-  .slide span{background:rgba(0,0,0,.35);padding:4px 12px;border-radius:999px}
-  .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+  .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;background:#ddd9d2}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block}
+  .dots{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:5px}
   .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
   .dots i.on{background:#fff}
   .badge{position:absolute;top:10px;left:10px;background:#fef3c7;color:#92400e;border:1px solid #fde68a;
          font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px}
-  .body{padding:14px 16px 16px}
-  .body h2{font-size:17px;font-weight:700;letter-spacing:-0.2px}
+  .photocap{position:absolute;bottom:6px;left:10px;font-size:10px;color:rgba(255,255,255,.85);
+            background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
+  .body{padding:16px 16px 18px}
+  .body h2{font-size:18px;font-weight:800;letter-spacing:-0.2px}
   .zone{font-size:13px;color:var(--muted);margin-top:2px}
-  .desc{font-size:14px;color:#374151;margin-top:8px}
-  .price{font-size:14px;font-weight:600;margin-top:8px}
+  .desc{font-size:14px;color:#3c414b;margin-top:8px}
+  .price{font-size:14px;font-weight:700;margin-top:10px}
   .price small{font-weight:400;color:var(--muted);font-size:12px}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .chip{font-size:12px;background:var(--chip);border-radius:999px;padding:4px 10px;color:#374151}
-  .row2{display:flex;gap:8px;margin-top:14px}
-  .cta{flex:1;padding:13px;border:1px solid var(--accent);border-radius:12px;background:var(--card);
-       color:var(--accent);font-size:15px;font-weight:600;cursor:pointer}
+  .chip{font-size:12px;background:var(--chip);border-radius:999px;padding:4px 10px;color:#3c414b}
+  .row2{display:flex;gap:10px;margin-top:16px;align-items:center}
+  .cta{flex:1;padding:13px;border:1.5px solid var(--accent);border-radius:12px;background:var(--card);
+       color:var(--accent);font-size:15px;font-weight:700;cursor:pointer}
   .cta.on{background:var(--accent);color:#fff}
   .cta:active{opacity:.85}
-  .web{align-self:center;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .web{font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
   .web:active{color:var(--ink)}
 
-  /* Barra de selección */
   .selection-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--accent);color:#fff;
-    padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 20px rgba(0,0,0,.18)}
   .selection-bar.show{display:block}
   .selection-bar .wrap{display:flex;align-items:center;gap:12px;padding:0}
   .selection-bar .n{flex:1;font-size:14px}
@@ -72,20 +79,24 @@
     padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer}
   .copied{font-size:12px;color:#bbf7d0;margin-top:6px;display:none}
 
-  footer{margin-top:28px;padding:20px 0 20px;border-top:1px solid var(--line);
-         font-size:13px;color:var(--muted);text-align:center}
-  footer .promise{color:var(--ink);font-weight:600;margin-bottom:4px}
+  footer{margin-top:30px;padding:20px 0 20px;border-top:1px solid var(--line);
+         font-size:12px;color:var(--muted);text-align:center}
+  footer .promise{color:var(--ink);font-weight:700;font-size:13px;margin-bottom:4px}
 </style>
 </head>
 <body>
 
-<header>
+<header class="hero">
   <div class="wrap">
     <h1>Catálogo Barcelona</h1>
     <p class="tagline">Opciones de alojamiento en Barcelona. Comunicación simple, sin comisiones ocultas.</p>
-    <p class="howto">Marca las opciones que te interesen con "Me interesa". Cuando termines, copia tu selección y envíanosla por WhatsApp. Te contamos disponibilidad y precio de cada una antes de que decidas nada.</p>
   </div>
+  <span class="credit">Foto: Unsplash</span>
 </header>
+
+<div class="wrap">
+  <p class="howto">Marca las opciones que te interesen con "Me interesa". Cuando termines, copia tu selección y envíanosla por WhatsApp. Te contamos disponibilidad y precio de cada una antes de que decidas nada.</p>
+</div>
 
 <div class="filters">
   <div class="wrap">
@@ -106,7 +117,7 @@
 
 <main class="wrap">
   <div class="section-title">Opciones en Barcelona</div>
-  <div class="section-note">Disponibilidad y precio a confirmar con cada operador. Las fotos llegarán pronto.</div>
+  <div class="section-note">Disponibilidad y precio a confirmar con cada operador. Las fotos son ilustrativas: no son de estos alojamientos.</div>
   <div id="cards"></div>
 </main>
 
@@ -122,6 +133,7 @@
   <div class="wrap">
     <p class="promise">Sin comisiones ocultas.</p>
     <p>No pagas nada desde esta web: solo nos dices qué te interesa.</p>
+    <p style="margin-top:8px">Fotos ilustrativas de Unsplash (unsplash.com/license). No muestran los alojamientos de los operadores.</p>
   </div>
 </footer>
 
@@ -129,38 +141,42 @@
 // Opciones publicadas: solo datos públicos y verificables de la web de cada operador
 // (urls citadas en cada ficha). Nada de inventario confirmado: disponibilidad y
 // precio se confirman con el operador cuando alguien muestra interés.
+// Fotos: ilustrativas de Unsplash (licencia libre), NUNCA de los operadores.
+const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=70`;
 const OPCIONES = [
   { id:"outsite", nombre:"Outsite Barcelona", zona:"Ciutat Vella", zonaTxt:"Barrio Gótico",
     tipo:"coliving", web:"https://www.outsite.co/locations/barcelona",
     desc:"Coliving en el Barrio Gótico. Habitaciones privadas con baño propio y espacio de trabajo.",
     precio:"Precio a confirmar",
+    fotos:[U("1502672260266-1c1ef2d93688"), U("1497366216548-37526070297c"), U("1521017432531-fbd92d768814")],
     chips:["Habitación privada","Baño propio","Workspace","Estancias flexibles"] },
   { id:"viver", nombre:"Viver", zona:"Varias", zonaTxt:"Varias zonas de Barcelona",
     tipo:"coliving", web:"https://www.viverhomes.com/",
     desc:"Coliving para jóvenes internacionales, con hogares en Barcelona, Madrid y Valencia.",
     precio:"Precio a confirmar",
+    fotos:[U("1493809842364-78817add7ffb"), U("1554995207-c18c203602cb"), U("1595526114035-0d45ed16cfbf")],
     chips:["Amueblado","Suministros incluidos","Limpieza semanal","Eventos de comunidad"] },
   { id:"lafabrica", nombre:"La Fabrica &Co", zona:"Poblenou", zonaTxt:"Poblenou, a 5 min de la playa",
     tipo:"coliving", web:"https://lafabrica-co.com/",
     desc:"Coliving y coworking para estudiantes de máster y posgrado, con comunidad internacional.",
     precio:"Desde 1.724 €/mes <small>según su web pública</small>",
+    fotos:[U("1512918728675-ed5a9ecdebfd"), U("1524758631624-e2822e304c36"), U("1522708323590-d24dbb6b0267")],
     chips:["Coliving","Coworking","Comunidad internacional"] },
 ];
 
-const GRADIENTS = [["#c7d2fe","#818cf8"],["#a7f3d0","#34d399"],["#fde68a","#f59e0b"]];
 const seleccion = new Set();
 
-function cardHTML(o, i){
-  const g = GRADIENTS[i % GRADIENTS.length];
-  const slides = [0,1,2].map(k =>
-    `<div class="slide" style="background:linear-gradient(135deg,${g[0]},${g[1]})"><span>Fotos próximamente</span></div>`).join("");
-  const dots = `<div class="dots"><i class="on"></i><i></i><i></i></div>`;
+function cardHTML(o){
+  const slides = o.fotos.map(src =>
+    `<div class="slide"><img src="${src}" alt="Foto ilustrativa de interior (no es del alojamiento)" loading="lazy"></div>`).join("");
+  const dots = `<div class="dots">${o.fotos.map((_,k)=>`<i class="${k===0?'on':''}"></i>`).join("")}</div>`;
   const chips = o.chips.map(c=>`<span class="chip">${c}</span>`).join("");
   return `<article class="card" id="card-${o.id}" data-zona="${o.zona}" data-tipo="${o.tipo}">
     <div class="gallery">
       <div class="slides">${slides}</div>
       ${dots}
       <div class="badge">A confirmar</div>
+      <div class="photocap">Fotos ilustrativas · no son del alojamiento</div>
     </div>
     <div class="body">
       <h2>${o.nombre}</h2>
