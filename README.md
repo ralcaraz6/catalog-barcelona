@@ -22,9 +22,13 @@ Las opciones publicadas son operadores reales con datos públicos verificables (
 de origen en cada ficha), marcadas "A confirmar": no son inventario confirmado ni ofertas.
 Disponibilidad y precio se confirman con el operador cuando alguien muestra interés.
 
+Las fotos de las tarjetas son ilustrativas de Unsplash (licencia libre), marcadas en la propia
+imagen como "Fotos ilustrativas · no son del alojamiento". Sustituirlas por fotos reales solo
+con permiso verificado del operador.
+
 Pendiente para publicar más:
 
-1. Fotos de cada opción: requieren permiso del operador.
+1. Fotos reales de cada opción: requieren permiso del operador.
 2. Precios reales verificados (La Fabrica &Co publica "desde 1.724 €/mes" en su web).
 3. Número de WhatsApp de contacto, si se quiere botón directo (aprobación del propietario).
 
