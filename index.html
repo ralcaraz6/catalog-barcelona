@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Catálogo Barcelona — Pisos y colivings sin comisiones ocultas</title>
-<meta name="description" content="Catálogo de oportunidades de alquiler en Barcelona. Comunicación simple, sin comisiones ocultas.">
+<title>Catálogo Barcelona — Opciones de alojamiento en Barcelona</title>
+<meta name="description" content="Opciones de pisos y colivings en Barcelona. Marca las que te interesen. Comunicación simple, sin comisiones ocultas.">
 <style>
   :root{
     --bg:#fafafa; --card:#ffffff; --ink:#1a1a1a; --muted:#6b7280;
@@ -13,62 +13,66 @@
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-       background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
+       background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 
   header{padding:28px 0 18px;border-bottom:1px solid var(--line);background:var(--card)}
   header .wrap{display:flex;flex-direction:column;gap:6px}
   h1{font-size:22px;font-weight:700;letter-spacing:-0.3px}
   .tagline{font-size:14px;color:var(--muted)}
-  .badge-demo{display:inline-block;font-size:11px;font-weight:600;color:#92400e;background:#fef3c7;
-              border:1px solid #fde68a;border-radius:999px;padding:2px 10px;width:max-content}
+  .howto{font-size:13px;color:var(--muted);background:var(--chip);border-radius:12px;padding:10px 12px;margin-top:6px}
 
-  /* Filtros */
   .filters{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
   .filters .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
   .filters .row::-webkit-scrollbar{display:none}
-  .filters select,.filters button.f{
-    flex:0 0 auto;font-size:13px;padding:8px 12px;border:1px solid var(--line);
+  .filters select{flex:0 0 auto;font-size:13px;padding:8px 12px;border:1px solid var(--line);
     border-radius:999px;background:var(--card);color:var(--ink);appearance:none}
   .filters select:focus{outline:2px solid var(--accent)}
-  .price-row{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--muted)}
-  .price-row input[type=range]{flex:1;accent-color:var(--accent)}
-  .price-row b{color:var(--ink);min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
 
-  /* Estado vacío real */
-  .empty{padding:36px 0;text-align:center;color:var(--muted)}
-  .empty .big{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:6px}
-  .empty p{font-size:14px;max-width:320px;margin:0 auto}
-
-  /* Tarjetas */
   .section-title{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
                  color:var(--muted);padding:20px 0 4px}
-  .demo-note{font-size:12px;color:#92400e;padding-bottom:8px}
+  .section-note{font-size:12px;color:var(--muted);padding-bottom:8px}
+
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:14px 0}
+  .card.selected{border:2px solid var(--accent)}
   .gallery{position:relative}
   .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .slides::-webkit-scrollbar{display:none}
-  .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;position:relative;
-         display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);
-         font-size:13px;font-weight:600}
+  .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;display:flex;
+         align-items:center;justify-content:center;color:rgba(255,255,255,.9);font-size:13px;font-weight:600}
   .slide span{background:rgba(0,0,0,.35);padding:4px 12px;border-radius:999px}
   .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px}
   .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
   .dots i.on{background:#fff}
-  .count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);color:#fff;
-         font-size:11px;padding:3px 9px;border-radius:999px}
+  .badge{position:absolute;top:10px;left:10px;background:#fef3c7;color:#92400e;border:1px solid #fde68a;
+         font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px}
   .body{padding:14px 16px 16px}
   .body h2{font-size:17px;font-weight:700;letter-spacing:-0.2px}
   .zone{font-size:13px;color:var(--muted);margin-top:2px}
-  .price{font-size:16px;font-weight:700;margin-top:8px}
+  .desc{font-size:14px;color:#374151;margin-top:8px}
+  .price{font-size:14px;font-weight:600;margin-top:8px}
   .price small{font-weight:400;color:var(--muted);font-size:12px}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .chip{font-size:12px;background:var(--chip);border-radius:999px;padding:4px 10px;color:#374151}
-  .cta{display:block;width:100%;margin-top:14px;padding:13px;border:none;border-radius:12px;
-       background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+  .row2{display:flex;gap:8px;margin-top:14px}
+  .cta{flex:1;padding:13px;border:1px solid var(--accent);border-radius:12px;background:var(--card);
+       color:var(--accent);font-size:15px;font-weight:600;cursor:pointer}
+  .cta.on{background:var(--accent);color:#fff}
   .cta:active{opacity:.85}
+  .web{align-self:center;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .web:active{color:var(--ink)}
 
-  footer{margin-top:28px;padding:20px 0 40px;border-top:1px solid var(--line);
+  /* Barra de selección */
+  .selection-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--accent);color:#fff;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
+  .selection-bar.show{display:block}
+  .selection-bar .wrap{display:flex;align-items:center;gap:12px;padding:0}
+  .selection-bar .n{flex:1;font-size:14px}
+  .selection-bar button{background:#fff;color:var(--accent);border:none;border-radius:10px;
+    padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer}
+  .copied{font-size:12px;color:#bbf7d0;margin-top:6px;display:none}
+
+  footer{margin-top:28px;padding:20px 0 20px;border-top:1px solid var(--line);
          font-size:13px;color:var(--muted);text-align:center}
   footer .promise{color:var(--ink);font-weight:600;margin-bottom:4px}
 </style>
@@ -77,9 +81,9 @@
 
 <header>
   <div class="wrap">
-    <span class="badge-demo">Primera versión · en preparación</span>
     <h1>Catálogo Barcelona</h1>
-    <p class="tagline">Pisos y colivings en Barcelona. Comunicación simple, sin comisiones ocultas.</p>
+    <p class="tagline">Opciones de alojamiento en Barcelona. Comunicación simple, sin comisiones ocultas.</p>
+    <p class="howto">Marca las opciones que te interesen con "Me interesa". Cuando termines, copia tu selección y envíanosla por WhatsApp. Te contamos disponibilidad y precio de cada una antes de que decidas nada.</p>
   </div>
 </header>
 
@@ -88,159 +92,139 @@
     <div class="row">
       <select id="f-zona" aria-label="Zona">
         <option value="">Todas las zonas</option>
-        <option>Eixample</option>
-        <option>Gràcia</option>
-        <option>Poblenou</option>
-        <option>Sants</option>
-        <option>Sarrià</option>
         <option>Ciutat Vella</option>
+        <option>Poblenou</option>
+        <option value="Varias">Varias zonas</option>
       </select>
       <select id="f-tipo" aria-label="Tipo">
         <option value="">Todos los tipos</option>
-        <option value="habitacion">Habitación</option>
-        <option value="piso">Piso completo</option>
         <option value="coliving">Coliving</option>
       </select>
-    </div>
-    <div class="price-row">
-      <label for="f-precio">Precio máx.</label>
-      <input type="range" id="f-precio" min="400" max="3000" step="50" value="3000">
-      <b id="precio-out">3.000 €</b>
     </div>
   </div>
 </div>
 
 <main class="wrap">
-
-  <!-- Catálogo real: vacío hasta que los operadores confirmen inventario publicable -->
-  <section id="catalogo-real">
-    <div class="empty" id="empty-state">
-      <div class="big">Estamos preparando las primeras oportunidades</div>
-      <p>Cuando una oportunidad esté confirmada, aparecerá aquí con sus fotos y su rango de precios.</p>
-    </div>
-    <div id="cards-real"></div>
-  </section>
-
-  <!-- Vista previa del diseño con datos de ejemplo -->
-  <section id="catalogo-demo">
-    <div class="section-title">Vista previa del diseño</div>
-    <div class="demo-note">Datos y fotos de ejemplo. No son ofertas reales.</div>
-    <div id="cards-demo"></div>
-  </section>
-
+  <div class="section-title">Opciones en Barcelona</div>
+  <div class="section-note">Disponibilidad y precio a confirmar con cada operador. Las fotos llegarán pronto.</div>
+  <div id="cards"></div>
 </main>
+
+<div class="selection-bar" id="selbar">
+  <div class="wrap">
+    <div class="n" id="seltext">0 seleccionadas</div>
+    <button id="copybtn">Copiar selección</button>
+  </div>
+  <div class="wrap copied" id="copied">Copiada. Pégala en tu WhatsApp y envíanosla.</div>
+</div>
 
 <footer>
   <div class="wrap">
     <p class="promise">Sin comisiones ocultas.</p>
-    <p>Cuando el catálogo esté activo, podrás escribir por WhatsApp desde cada oportunidad.</p>
+    <p>No pagas nada desde esta web: solo nos dices qué te interesa.</p>
   </div>
 </footer>
 
 <script>
-// ============================================================
-// CONFIG — rellenar cuando se confirme el lanzamiento
-// Número de WhatsApp en formato internacional sin "+" (ej. "346XXXXXXXX").
-// Mientras esté vacío, el botón "Me interesa" no se muestra.
-// ============================================================
-const CONTACT_WHATSAPP = "";
-
-// Inventario real: vacío hasta tener oferta concreta, precios y fotos con permiso.
-const OPORTUNIDADES = [];
-
-// Datos de ejemplo SOLO para la vista previa del diseño.
-const DEMO = [
-  { nombre:"Ejemplo · Habitación en coliving", zona:"Poblenou", tipo:"coliving",
-    precioMin:750, precioMax:950, fotos:8,
-    chips:["Amueblado","Coworking","Gastos incluidos","Desde 3 meses"] },
-  { nombre:"Ejemplo · Piso de 2 habitaciones", zona:"Eixample", tipo:"piso",
-    precioMin:1400, precioMax:1650, fotos:10,
-    chips:["Amueblado","Balcón","Larga estancia"] },
-  { nombre:"Ejemplo · Estudio", zona:"Gràcia", tipo:"piso",
-    precioMin:950, precioMax:1100, fotos:6,
-    chips:["Amueblado","Luminoso","Desde 6 meses"] },
+// Opciones publicadas: solo datos públicos y verificables de la web de cada operador
+// (urls citadas en cada ficha). Nada de inventario confirmado: disponibilidad y
+// precio se confirman con el operador cuando alguien muestra interés.
+const OPCIONES = [
+  { id:"outsite", nombre:"Outsite Barcelona", zona:"Ciutat Vella", zonaTxt:"Barrio Gótico",
+    tipo:"coliving", web:"https://www.outsite.co/locations/barcelona",
+    desc:"Coliving en el Barrio Gótico. Habitaciones privadas con baño propio y espacio de trabajo.",
+    precio:"Precio a confirmar",
+    chips:["Habitación privada","Baño propio","Workspace","Estancias flexibles"] },
+  { id:"viver", nombre:"Viver", zona:"Varias", zonaTxt:"Varias zonas de Barcelona",
+    tipo:"coliving", web:"https://www.viverhomes.com/",
+    desc:"Coliving para jóvenes internacionales, con hogares en Barcelona, Madrid y Valencia.",
+    precio:"Precio a confirmar",
+    chips:["Amueblado","Suministros incluidos","Limpieza semanal","Eventos de comunidad"] },
+  { id:"lafabrica", nombre:"La Fabrica &Co", zona:"Poblenou", zonaTxt:"Poblenou, a 5 min de la playa",
+    tipo:"coliving", web:"https://lafabrica-co.com/",
+    desc:"Coliving y coworking para estudiantes de máster y posgrado, con comunidad internacional.",
+    precio:"Desde 1.724 €/mes <small>según su web pública</small>",
+    chips:["Coliving","Coworking","Comunidad internacional"] },
 ];
 
-const fmt = n => n.toLocaleString("es-ES") + " €";
-const GRADIENTS = [
-  ["#c7d2fe","#818cf8"],["#fbcfe8","#f472b6"],["#a7f3d0","#34d399"],
-  ["#fde68a","#f59e0b"],["#bae6fd","#38bdf8"],["#ddd6fe","#a78bfa"],
-  ["#fecaca","#f87171"],["#d9f99d","#84cc16"],["#e5e7eb","#9ca3af"],["#fed7aa","#fb923c"],
-];
+const GRADIENTS = [["#c7d2fe","#818cf8"],["#a7f3d0","#34d399"],["#fde68a","#f59e0b"]];
+const seleccion = new Set();
 
 function cardHTML(o, i){
-  const slides = [];
-  for(let k=0;k<o.fotos;k++){
-    const g = GRADIENTS[(i+k)%GRADIENTS.length];
-    slides.push(`<div class="slide" style="background:linear-gradient(135deg,${g[0]},${g[1]})"><span>Foto de ejemplo ${k+1}</span></div>`);
-  }
-  const dots = Array.from({length:o.fotos},(_,k)=>`<i class="${k===0?'on':''}"></i>`).join("");
+  const g = GRADIENTS[i % GRADIENTS.length];
+  const slides = [0,1,2].map(k =>
+    `<div class="slide" style="background:linear-gradient(135deg,${g[0]},${g[1]})"><span>Fotos próximamente</span></div>`).join("");
+  const dots = `<div class="dots"><i class="on"></i><i></i><i></i></div>`;
   const chips = o.chips.map(c=>`<span class="chip">${c}</span>`).join("");
-  const cta = CONTACT_WHATSAPP
-    ? `<button class="cta" data-wa="${CONTACT_WHATSAPP}" data-name="${o.nombre}">Me interesa</button>`
-    : "";
-  return `<article class="card" data-zona="${o.zona}" data-tipo="${o.tipo}" data-min="${o.precioMin}" data-max="${o.precioMax}">
+  return `<article class="card" id="card-${o.id}" data-zona="${o.zona}" data-tipo="${o.tipo}">
     <div class="gallery">
-      <div class="slides">${slides.join("")}</div>
-      <div class="dots">${dots}</div>
-      <div class="count">${o.fotos} fotos</div>
+      <div class="slides">${slides}</div>
+      ${dots}
+      <div class="badge">A confirmar</div>
     </div>
     <div class="body">
       <h2>${o.nombre}</h2>
-      <p class="zone">${o.zona}, Barcelona</p>
-      <p class="price">${fmt(o.precioMin)} – ${fmt(o.precioMax)} <small>/ mes</small></p>
+      <p class="zone">${o.zonaTxt}, Barcelona</p>
+      <p class="desc">${o.desc}</p>
+      <p class="price">${o.precio}</p>
       <div class="chips">${chips}</div>
-      ${cta}
+      <div class="row2">
+        <button class="cta" data-id="${o.id}" data-nombre="${o.nombre} (${o.zonaTxt})">Me interesa</button>
+        <a class="web" href="${o.web}" target="_blank" rel="noopener">Web del operador ↗</a>
+      </div>
     </div>
   </article>`;
 }
 
-function render(list, mount){
-  document.getElementById(mount).innerHTML = list.map(cardHTML).join("");
-  bindGalleries(mount);
-  bindCTAs(mount);
-}
+document.getElementById("cards").innerHTML = OPCIONES.map(cardHTML).join("");
 
-function bindGalleries(mount){
-  document.querySelectorAll(`#${mount} .slides`).forEach(s=>{
-    const dots = s.parentElement.querySelectorAll(".dots i");
-    s.addEventListener("scroll",()=>{
-      const idx = Math.round(s.scrollLeft / s.clientWidth);
-      dots.forEach((d,k)=>d.classList.toggle("on", k===idx));
-    },{passive:true});
+// Galerías
+document.querySelectorAll(".slides").forEach(s=>{
+  const dots = s.parentElement.querySelectorAll(".dots i");
+  s.addEventListener("scroll",()=>{
+    const idx = Math.round(s.scrollLeft / s.clientWidth);
+    dots.forEach((d,k)=>d.classList.toggle("on", k===idx));
+  },{passive:true});
+});
+
+// Selección de interés (local: no envía nada a ningún servidor)
+document.querySelectorAll(".cta").forEach(b=>{
+  b.addEventListener("click",()=>{
+    const id = b.dataset.id;
+    if(seleccion.has(id)){ seleccion.delete(id); b.classList.remove("on"); b.textContent="Me interesa";
+      document.getElementById("card-"+id).classList.remove("selected"); }
+    else { seleccion.add(id); b.classList.add("on"); b.textContent="✓ Me interesa";
+      document.getElementById("card-"+id).classList.add("selected"); }
+    const bar = document.getElementById("selbar");
+    document.getElementById("seltext").textContent =
+      seleccion.size + (seleccion.size===1 ? " seleccionada" : " seleccionadas");
+    bar.classList.toggle("show", seleccion.size>0);
+    document.getElementById("copied").style.display="none";
   });
-}
+});
 
-function bindCTAs(mount){
-  document.querySelectorAll(`#${mount} .cta`).forEach(b=>{
-    b.addEventListener("click",()=>{
-      const txt = encodeURIComponent(`Hola, me interesa esta oportunidad del catálogo: ${b.dataset.name}`);
-      window.open(`https://wa.me/${b.dataset.wa}?text=${txt}`,"_blank");
-    });
-  });
-}
+document.getElementById("copybtn").addEventListener("click", async ()=>{
+  const nombres = [...document.querySelectorAll(".cta.on")].map(b=>b.dataset.nombre);
+  const txt = "Hola, me interesan estas opciones del catálogo de Barcelona: " + nombres.join(", ") + ".";
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(e){
+    const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  document.getElementById("copied").style.display="block";
+});
 
+// Filtros
 function applyFilters(){
   const zona = document.getElementById("f-zona").value;
   const tipo = document.getElementById("f-tipo").value;
-  const max  = +document.getElementById("f-precio").value;
   document.querySelectorAll(".card").forEach(c=>{
-    const ok = (!zona || c.dataset.zona===zona)
-            && (!tipo || c.dataset.tipo===tipo)
-            && (+c.dataset.min <= max);
+    const ok = (!zona || c.dataset.zona===zona) && (!tipo || c.dataset.tipo===tipo);
     c.style.display = ok ? "" : "none";
   });
 }
-
-render(OPORTUNIDADES, "cards-real");
-render(DEMO, "cards-demo");
-
 document.getElementById("f-zona").addEventListener("change", applyFilters);
 document.getElementById("f-tipo").addEventListener("change", applyFilters);
-document.getElementById("f-precio").addEventListener("input", e=>{
-  document.getElementById("precio-out").textContent = fmt(+e.target.value);
-  applyFilters();
-});
 </script>
 </body>
 </html>
