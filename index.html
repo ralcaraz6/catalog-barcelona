@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Catálogo Barcelona — Opciones de alojamiento en Barcelona</title>
-<meta name="description" content="Opciones de pisos y colivings en Barcelona. Marca las que te interesen. Comunicación simple, sin comisiones ocultas.">
+<title>Barcelona Stays — Coliving options in Barcelona</title>
+<meta name="description" content="Coliving and apartment options in Barcelona. Mark the ones you like. Simple communication, no hidden fees.">
 <style>
   :root{
     --bg:#f7f6f3; --card:#ffffff; --ink:#17181a; --muted:#6b7280;
@@ -16,7 +16,7 @@
        background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 
-  /* Hero con foto */
+  /* Hero with photo */
   .hero{position:relative;min-height:300px;display:flex;align-items:flex-end;
         background:#2b2f36 url('https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=1200&q=70') center/cover}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.15) 0%,rgba(10,12,16,.72) 100%)}
@@ -88,27 +88,27 @@
 
 <header class="hero">
   <div class="wrap">
-    <h1>Catálogo Barcelona</h1>
-    <p class="tagline">Opciones de alojamiento en Barcelona. Comunicación simple, sin comisiones ocultas.</p>
+    <h1>Find your place in Barcelona</h1>
+    <p class="tagline">Coliving and apartment options, in plain terms. No hidden fees.</p>
   </div>
-  <span class="credit">Foto: Unsplash</span>
+  <span class="credit">Photo: Unsplash</span>
 </header>
 
 <div class="wrap">
-  <p class="howto">Marca las opciones que te interesen con "Me interesa". Cuando termines, copia tu selección y envíanosla por WhatsApp. Te contamos disponibilidad y precio de cada una antes de que decidas nada.</p>
+  <p class="howto">Tap "Interested" on the options you like, copy your selection and send it to me on WhatsApp. I confirm the price and availability of each one with the operator before you decide anything.</p>
 </div>
 
 <div class="filters">
   <div class="wrap">
     <div class="row">
-      <select id="f-zona" aria-label="Zona">
-        <option value="">Todas las zonas</option>
+      <select id="f-zona" aria-label="Area">
+        <option value="">All areas</option>
         <option>Ciutat Vella</option>
         <option>Poblenou</option>
-        <option value="Varias">Varias zonas</option>
+        <option value="Varias">Several areas</option>
       </select>
-      <select id="f-tipo" aria-label="Tipo">
-        <option value="">Todos los tipos</option>
+      <select id="f-tipo" aria-label="Type">
+        <option value="">All types</option>
         <option value="coliving">Coliving</option>
       </select>
     </div>
@@ -116,67 +116,67 @@
 </div>
 
 <main class="wrap">
-  <div class="section-title">Opciones en Barcelona</div>
-  <div class="section-note">Disponibilidad y precio a confirmar con cada operador. Las fotos son ilustrativas: no son de estos alojamientos.</div>
+  <div class="section-title">Options in Barcelona</div>
+  <div class="section-note">Availability and prices are confirmed with each operator. Photos are illustrative and do not show these properties.</div>
   <div id="cards"></div>
 </main>
 
 <div class="selection-bar" id="selbar">
   <div class="wrap">
-    <div class="n" id="seltext">0 seleccionadas</div>
-    <button id="copybtn">Copiar selección</button>
+    <div class="n" id="seltext">0 selected</div>
+    <button id="copybtn">Copy selection</button>
   </div>
-  <div class="wrap copied" id="copied">Copiada. Pégala en tu WhatsApp y envíanosla.</div>
+  <div class="wrap copied" id="copied">Copied. Paste it into WhatsApp and send it to me.</div>
 </div>
 
 <footer>
   <div class="wrap">
-    <p class="promise">Sin comisiones ocultas.</p>
-    <p>No pagas nada desde esta web: solo nos dices qué te interesa.</p>
-    <p style="margin-top:8px">Fotos ilustrativas de Unsplash (unsplash.com/license). No muestran los alojamientos de los operadores.</p>
+    <p class="promise">No hidden fees.</p>
+    <p>You pay nothing through this site: you simply say what interests you.</p>
+    <p style="margin-top:8px">Illustrative photos from Unsplash (unsplash.com/license). They do not show the operators' properties.</p>
   </div>
 </footer>
 
 <script>
-// Opciones publicadas: solo datos públicos y verificables de la web de cada operador
-// (urls citadas en cada ficha). Nada de inventario confirmado: disponibilidad y
-// precio se confirman con el operador cuando alguien muestra interés.
-// Fotos: ilustrativas de Unsplash (licencia libre), NUNCA de los operadores.
+// Published options: only public, verifiable facts from each operator's own site.
+// Nothing here is confirmed inventory: availability and price are confirmed with
+// the operator when someone shows interest. Photos: illustrative, from Unsplash
+// (free license), never from the operators.
 const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=70`;
 const OPCIONES = [
-  { id:"outsite", nombre:"Outsite Barcelona", zona:"Ciutat Vella", zonaTxt:"Barrio Gótico",
+  { id:"outsite", nombre:"Outsite Barcelona", zona:"Ciutat Vella", zonaTxt:"Gothic Quarter",
     tipo:"coliving", web:"https://www.outsite.co/locations/barcelona",
-    desc:"Coliving en el Barrio Gótico. Habitaciones privadas con baño propio y espacio de trabajo.",
-    precio:"Precio a confirmar",
+    desc:"Coliving in the Gothic Quarter. Private rooms with their own bathroom and a workspace.",
+    precio:"Price to be confirmed",
     fotos:[U("1502672260266-1c1ef2d93688"), U("1497366216548-37526070297c"), U("1521017432531-fbd92d768814")],
-    chips:["Habitación privada","Baño propio","Workspace","Estancias flexibles"] },
-  { id:"viver", nombre:"Viver", zona:"Varias", zonaTxt:"Varias zonas de Barcelona",
+    chips:["Private room","En-suite bathroom","Workspace","Flexible stays"] },
+  { id:"viver", nombre:"Viver", zona:"Varias", zonaTxt:"Several areas of Barcelona",
     tipo:"coliving", web:"https://www.viverhomes.com/",
-    desc:"Coliving para jóvenes internacionales, con hogares en Barcelona, Madrid y Valencia.",
-    precio:"Precio a confirmar",
+    desc:"Coliving for young internationals, with homes in Barcelona, Madrid and Valencia.",
+    precio:"Price to be confirmed",
     fotos:[U("1493809842364-78817add7ffb"), U("1554995207-c18c203602cb"), U("1595526114035-0d45ed16cfbf")],
-    chips:["Amueblado","Suministros incluidos","Limpieza semanal","Eventos de comunidad"] },
-  { id:"lafabrica", nombre:"La Fabrica &Co", zona:"Poblenou", zonaTxt:"Poblenou, a 5 min de la playa",
+    chips:["Furnished","Utilities included","Weekly cleaning","Community events"] },
+  { id:"lafabrica", nombre:"La Fabrica &Co", zona:"Poblenou", zonaTxt:"Poblenou, 5 min from the beach",
     tipo:"coliving", web:"https://lafabrica-co.com/",
-    desc:"Coliving y coworking para estudiantes de máster y posgrado, con comunidad internacional.",
-    precio:"Desde 1.724 €/mes <small>según su web pública</small>",
+    desc:"Coliving and coworking for master's and postgraduate students, with an international community.",
+    precio:"From €1,724/month <small>per their public website</small>",
     fotos:[U("1512918728675-ed5a9ecdebfd"), U("1524758631624-e2822e304c36"), U("1522708323590-d24dbb6b0267")],
-    chips:["Coliving","Coworking","Comunidad internacional"] },
+    chips:["Coliving","Coworking","International community"] },
 ];
 
 const seleccion = new Set();
 
 function cardHTML(o){
   const slides = o.fotos.map(src =>
-    `<div class="slide"><img src="${src}" alt="Foto ilustrativa de interior (no es del alojamiento)" loading="lazy"></div>`).join("");
+    `<div class="slide"><img src="${src}" alt="Illustrative interior photo (not the actual property)" loading="lazy"></div>`).join("");
   const dots = `<div class="dots">${o.fotos.map((_,k)=>`<i class="${k===0?'on':''}"></i>`).join("")}</div>`;
   const chips = o.chips.map(c=>`<span class="chip">${c}</span>`).join("");
   return `<article class="card" id="card-${o.id}" data-zona="${o.zona}" data-tipo="${o.tipo}">
     <div class="gallery">
       <div class="slides">${slides}</div>
       ${dots}
-      <div class="badge">A confirmar</div>
-      <div class="photocap">Fotos ilustrativas · no son del alojamiento</div>
+      <div class="badge">To confirm</div>
+      <div class="photocap">Illustrative photos · not the actual property</div>
     </div>
     <div class="body">
       <h2>${o.nombre}</h2>
@@ -185,8 +185,8 @@ function cardHTML(o){
       <p class="price">${o.precio}</p>
       <div class="chips">${chips}</div>
       <div class="row2">
-        <button class="cta" data-id="${o.id}" data-nombre="${o.nombre} (${o.zonaTxt})">Me interesa</button>
-        <a class="web" href="${o.web}" target="_blank" rel="noopener">Web del operador ↗</a>
+        <button class="cta" data-id="${o.id}" data-nombre="${o.nombre} (${o.zonaTxt})">Interested</button>
+        <a class="web" href="${o.web}" target="_blank" rel="noopener">Operator's website ↗</a>
       </div>
     </div>
   </article>`;
@@ -194,7 +194,7 @@ function cardHTML(o){
 
 document.getElementById("cards").innerHTML = OPCIONES.map(cardHTML).join("");
 
-// Galerías
+// Galleries
 document.querySelectorAll(".slides").forEach(s=>{
   const dots = s.parentElement.querySelectorAll(".dots i");
   s.addEventListener("scroll",()=>{
@@ -203,17 +203,17 @@ document.querySelectorAll(".slides").forEach(s=>{
   },{passive:true});
 });
 
-// Selección de interés (local: no envía nada a ningún servidor)
+// Interest selection (local only: nothing is sent to any server)
 document.querySelectorAll(".cta").forEach(b=>{
   b.addEventListener("click",()=>{
     const id = b.dataset.id;
-    if(seleccion.has(id)){ seleccion.delete(id); b.classList.remove("on"); b.textContent="Me interesa";
+    if(seleccion.has(id)){ seleccion.delete(id); b.classList.remove("on"); b.textContent="Interested";
       document.getElementById("card-"+id).classList.remove("selected"); }
-    else { seleccion.add(id); b.classList.add("on"); b.textContent="✓ Me interesa";
+    else { seleccion.add(id); b.classList.add("on"); b.textContent="✓ Interested";
       document.getElementById("card-"+id).classList.add("selected"); }
     const bar = document.getElementById("selbar");
     document.getElementById("seltext").textContent =
-      seleccion.size + (seleccion.size===1 ? " seleccionada" : " seleccionadas");
+      seleccion.size + (seleccion.size===1 ? " selected" : " selected");
     bar.classList.toggle("show", seleccion.size>0);
     document.getElementById("copied").style.display="none";
   });
@@ -221,7 +221,7 @@ document.querySelectorAll(".cta").forEach(b=>{
 
 document.getElementById("copybtn").addEventListener("click", async ()=>{
   const nombres = [...document.querySelectorAll(".cta.on")].map(b=>b.dataset.nombre);
-  const txt = "Hola, me interesan estas opciones del catálogo de Barcelona: " + nombres.join(", ") + ".";
+  const txt = "Hi, I'm interested in these Barcelona options: " + nombres.join(", ") + ".";
   try{ await navigator.clipboard.writeText(txt); }
   catch(e){
     const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta);
@@ -230,7 +230,7 @@ document.getElementById("copybtn").addEventListener("click", async ()=>{
   document.getElementById("copied").style.display="block";
 });
 
-// Filtros
+// Filters
 function applyFilters(){
   const zona = document.getElementById("f-zona").value;
   const tipo = document.getElementById("f-tipo").value;
